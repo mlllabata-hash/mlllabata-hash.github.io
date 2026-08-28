@@ -3,43 +3,505 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Celestial Ultra</title>
+  <meta name="description" content="Celestial Ultra - Astronomía real en tu muñeca. Esfera astronómica premium para Wear OS.">
+  <meta name="theme-color" content="#02040a">
+  <title>Celestial Ultra | Astronomy on your wrist</title>
 
   <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #02040a;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
+    * {
+      box-sizing: border-box;
     }
 
-    .container {
-      padding: 30px;
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(197,151,70,.10), transparent 32%),
+        radial-gradient(circle at 15% 35%, rgba(65,95,150,.08), transparent 25%),
+        #02040a;
+      color: #f5f5f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(2,4,10,.78);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    .nav-inner {
+      width: min(1120px, 92%);
+      margin: auto;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #d6b16b;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      color: #b9bcc5;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .hero {
+      min-height: calc(100vh - 68px);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 90px 20px 70px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .65;
+      background-image:
+        radial-gradient(circle at 12% 23%, white 0 1px, transparent 1.6px),
+        radial-gradient(circle at 71% 18%, white 0 1px, transparent 1.5px),
+        radial-gradient(circle at 81% 62%, #d6b16b 0 1px, transparent 1.6px),
+        radial-gradient(circle at 27% 74%, white 0 1px, transparent 1.6px),
+        radial-gradient(circle at 48% 37%, white 0 1px, transparent 1.5px),
+        radial-gradient(circle at 91% 31%, white 0 1px, transparent 1.4px);
+      background-size: 260px 260px, 310px 310px, 350px 350px, 290px 290px, 410px 410px, 370px 370px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .eyebrow {
+      color: #d6b16b;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 24px;
     }
 
     h1 {
-      font-size: 42px;
-      letter-spacing: 5px;
-      margin-bottom: 10px;
+      margin: 0;
+      font-size: clamp(52px, 10vw, 105px);
+      line-height: .95;
+      letter-spacing: clamp(5px, 1.5vw, 14px);
+      font-weight: 300;
     }
 
-    p {
-      color: #aaa;
+    .gold {
+      color: #d6b16b;
+    }
+
+    .hero-sub {
+      max-width: 700px;
+      margin: 32px auto 0;
+      font-size: clamp(18px, 2.5vw, 24px);
+      color: #b7bac3;
+      font-weight: 300;
+    }
+
+    .hero-small {
+      max-width: 650px;
+      margin: 18px auto 0;
+      color: #777c88;
+      font-size: 15px;
+    }
+
+    .buttons {
+      margin-top: 36px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 25px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: .2s ease;
+    }
+
+    .btn-primary {
+      background: #d6b16b;
+      color: #080808;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #e3c17d;
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,.15);
+      color: #ddd;
+      background: rgba(255,255,255,.025);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(214,177,107,.6);
+      color: #fff;
+    }
+
+    section {
+      padding: 105px 20px;
+    }
+
+    .section-inner {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    .section-label {
+      color: #d6b16b;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(34px, 6vw, 58px);
+      line-height: 1.08;
+      font-weight: 300;
+      margin: 0 0 20px;
+    }
+
+    .section-intro {
+      max-width: 730px;
+      color: #9ca0aa;
       font-size: 18px;
+      margin-bottom: 50px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 30px;
+      min-height: 225px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: linear-gradient(145deg, rgba(255,255,255,.04), rgba(255,255,255,.012));
+    }
+
+    .card-icon {
+      font-size: 24px;
+      color: #d6b16b;
+      margin-bottom: 24px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .card p {
+      margin: 0;
+      color: #8f949f;
+      font-size: 15px;
+    }
+
+    .statement {
+      border-top: 1px solid rgba(255,255,255,.07);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      text-align: center;
+      background: rgba(255,255,255,.012);
+    }
+
+    .statement p {
+      max-width: 920px;
+      margin: auto;
+      font-size: clamp(27px, 4vw, 45px);
+      font-weight: 300;
+      line-height: 1.3;
+      color: #d7d9de;
+    }
+
+    .statement strong {
+      color: #d6b16b;
+      font-weight: 400;
+    }
+
+    .privacy-box {
+      border-radius: 26px;
+      border: 1px solid rgba(214,177,107,.19);
+      background:
+        radial-gradient(circle at 0 0, rgba(214,177,107,.09), transparent 38%),
+        rgba(255,255,255,.018);
+      padding: 46px;
+    }
+
+    .privacy-box p {
+      max-width: 780px;
+      color: #9da1aa;
+      font-size: 17px;
+    }
+
+    .status {
+      text-align: center;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid rgba(214,177,107,.25);
+      border-radius: 999px;
+      color: #d6b16b;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    footer {
+      padding: 45px 20px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      color: #747984;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      width: min(1120px, 92%);
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 850px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .privacy-box {
+        padding: 30px 24px;
+      }
+
+      section {
+        padding: 80px 18px;
+      }
     }
   </style>
 </head>
 
 <body>
-  <div class="container">
-    <h1>CELESTIAL ULTRA</h1>
-    <p>Astronomy on your wrist.</p>
-    <p>Coming soon.</p>
-  </div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">CELESTIAL ULTRA</a>
+      <div class="nav-links">
+        <a href="#features">Funciones</a>
+        <a href="#privacy">Privacidad</a>
+        <a href="#availability">Disponibilidad</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <section class="hero">
+      <div class="stars"></div>
+
+      <div class="hero-content">
+        <div class="eyebrow">Watch Face · Wear OS</div>
+
+        <h1>CELESTIAL<br><span class="gold">ULTRA</span></h1>
+
+        <p class="hero-sub">
+          Astronomía real en tu muñeca.
+        </p>
+
+        <p class="hero-small">
+          Una esfera astronómica para Wear OS diseñada para transformar datos celestes reales
+          en una experiencia visual elegante, precisa y viva.
+        </p>
+
+        <div class="buttons">
+          <a class="btn btn-primary" href="#features">Descubrir Celestial Ultra</a>
+          <a class="btn btn-secondary" href="privacy-policy.html">Política de privacidad</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-inner">
+        <div class="section-label">Astronomía</div>
+        <h2>El cielo cambia.<br>Tu esfera también.</h2>
+
+        <p class="section-intro">
+          Celestial Ultra combina una esfera Wear OS con un motor astronómico complementario
+          para interpretar la posición y el movimiento del cielo de forma dinámica.
+        </p>
+
+        <div class="grid">
+
+          <article class="card">
+            <div class="card-icon">☀</div>
+            <h3>Sol</h3>
+            <p>
+              Representación basada en cálculos astronómicos de la posición solar,
+              adaptada a la ubicación del usuario.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">◐</div>
+            <h3>Luna</h3>
+            <p>
+              Información lunar y posición celeste calculadas para ofrecer una lectura
+              astronómica dinámica desde la muñeca.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">✦</div>
+            <h3>Cielo estelar</h3>
+            <p>
+              Campo estelar inspirado en datos astronómicos reales, integrado en una
+              composición diseñada específicamente para reloj.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">◎</div>
+            <h3>Tiempo sidéreo</h3>
+            <p>
+              El movimiento celeste puede sincronizarse mediante tiempo sidéreo local,
+              reflejando la rotación aparente del cielo.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">⌁</div>
+            <h3>Horizonte y crepúsculo</h3>
+            <p>
+              Datos complementarios permiten interpretar la relación entre el cielo,
+              el horizonte y las condiciones astronómicas del momento.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">◇</div>
+            <h3>Personalización</h3>
+            <p>
+              Diferentes estilos visuales y elementos configurables permiten adaptar
+              la esfera sin perder su identidad astronómica.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="statement">
+      <div class="section-inner">
+        <p>
+          No es solo una esfera de reloj.
+          Es una representación del <strong>tiempo, la posición y el cielo</strong>
+          creada para Wear OS.
+        </p>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="section-inner">
+        <div class="privacy-box">
+          <div class="section-label">Privacidad</div>
+          <h2>Diseñado con privacidad desde el origen.</h2>
+
+          <p>
+            Celestial Ultra utiliza la ubicación para realizar cálculos astronómicos.
+            El procesamiento principal se realiza en el dispositivo y la aplicación
+            no requiere una cuenta de usuario.
+          </p>
+
+          <div class="buttons" style="justify-content:flex-start">
+            <a class="btn btn-secondary" href="privacy-policy.html">
+              Leer política de privacidad
+            </a>
+
+            <a class="btn btn-secondary" href="mailto:celestialultra.support@gmail.com">
+              Contactar con soporte
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="availability" class="status">
+      <div class="section-inner">
+        <div class="status-badge">Próximamente</div>
+        <h2>Celestial Ultra<br>llegará a Google Play.</h2>
+        <p class="section-intro" style="margin-left:auto;margin-right:auto">
+          Actualmente estamos preparando la primera versión pública para Wear OS.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 Celestial Ultra</div>
+
+      <div class="footer-links">
+        <a href="privacy-policy.html">Privacidad</a>
+        <a href="mailto:celestialultra.support@gmail.com">Soporte</a>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
